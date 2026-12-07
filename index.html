@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>随海 · 南岙村网络资料备份</title>
+<meta name="description" content="南岙村网络资料备份（虚构作品中的旧网页存档）。">
+<link rel="icon" href="assets/img/favicon.png">
+<style>
+  /* ============================================================
+     2010–2014 地方信息港 / 企业门户风格
+     - 褪色档案蓝、细边框、小圆角、低阴影
+     - 版式保留旧门户的规整感，局部故意错位与时间冲突
+     - 无 JS，无外部依赖
+     ============================================================ */
+
+  :root {
+    --portal-blue-1: #5d97ab;
+    --portal-blue-2: #3b748c;
+    --portal-blue-3: #2a5666;
+    --portal-blue-soft: #eef4f6;
+    --portal-ink: #2f3a40;
+    --portal-text: #4f5c63;
+    --portal-muted: #7b8a91;
+    --portal-faint: #9aa8ae;
+    --portal-line: #dfe5e8;
+    --portal-bg: #f8f9fa;
+    --portal-rust: #9a5a42;
+    --portal-ok: #3d7a5a;
+  }
+
+  .portal-body, .portal-body * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body.portal-body {
+    margin: 0;
+    background: #eef1f3;
+    color: var(--portal-text);
+    font-weight: 500;
+    text-shadow: 0 0 0.5px currentColor;
+    font-family: "Microsoft YaHei", "微软雅黑", "SimSun", "宋体", sans-serif;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  :where(.portal-body) a { color: var(--portal-blue-2); text-decoration: none; }
+  :where(.portal-body) a:hover { text-decoration: underline; }
+
+  .portal-wrap {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .portal-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ---------- 顶部导航 ---------- */
+  .portal-header {
+    background: linear-gradient(180deg, var(--portal-blue-1) 0%, var(--portal-blue-2) 100%);
+    border-bottom: 2px solid var(--portal-blue-3);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18);
+  }
+  .portal-header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 20px;
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+    gap: 26px;
+  }
+
+  .portal-logo {
+    flex: 0 0 auto;
+    color: #f3f7f8;
+    font-family: "SimHei", "黑体", "Microsoft YaHei", sans-serif;
+    font-size: 21px;
+    letter-spacing: 1.5px;
+    line-height: 1.2;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, .28);
+    text-decoration: none;
+  }
+  .portal-logo:hover { text-decoration: none; }
+  .portal-logo small {
+    display: block;
+    margin-top: 2px;
+    color: rgba(240, 247, 249, .72);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8.5px;
+    letter-spacing: 2.2px;
+    font-weight: normal;
+  }
+
+  .portal-nav {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    flex-wrap: wrap;
+    margin-left: auto;
+  }
+  .portal-nav a {
+    display: block;
+    padding: 21px 14px 19px;
+    color: #f0f6f8;
+    font-size: 13px;
+    letter-spacing: .8px;
+    border-right: 1px solid rgba(255, 255, 255, .18);
+    text-decoration: none;
+  }
+  .portal-nav a:first-child { border-left: 1px solid rgba(255, 255, 255, .18); }
+  .portal-nav a:hover {
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 2px solid #fff;
+    padding-bottom: 17px;
+  }
+  .portal-nav a.portal-active {
+    color: #fff;
+    border-bottom: 2px solid #fff;
+    padding-bottom: 17px;
+  }
+
+  /* ---------- 搜索区 ---------- */
+  .portal-hero {
+    background-color: var(--portal-bg);
+    background-image:
+      linear-gradient(rgba(59, 116, 140, .045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59, 116, 140, .045) 1px, transparent 1px);
+    background-size: 28px 28px;
+    border-bottom: 1px solid #e1e7ea;
+    padding: 48px 0 34px;
+    text-align: center;
+  }
+  .portal-hero-kicker {
+    color: #8a9aa2;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9.5px;
+    letter-spacing: 3.4px;
+    text-transform: uppercase;
+  }
+  .portal-hero-title {
+    margin: 12px 0 4px;
+    color: #2b3f48;
+    font-family: "SimHei", "黑体", "Microsoft YaHei", sans-serif;
+    font-size: 46px;
+    font-weight: normal;
+    letter-spacing: 12px;
+    line-height: 1.35;
+  }
+  .portal-hero-sub {
+    margin: 0;
+    color: #6b7a82;
+    font-size: 12.5px;
+    letter-spacing: .5px;
+  }
+
+  .portal-search {
+    display: flex;
+    width: 720px;
+    max-width: 100%;
+    height: 50px;
+    margin: 26px auto 0;
+    background: #fff;
+    border: 1px solid #c9d6dd;
+    border-radius: 5px;
+    box-shadow:
+      inset 0 2px 5px rgba(0, 0, 0, .08),
+      0 1px 2px rgba(0, 0, 0, .04);
+    overflow: hidden;
+  }
+  .portal-search input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    padding: 0 18px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #2f3a40;
+    font-family: inherit;
+    font-size: 14px;
+    letter-spacing: .3px;
+  }
+  .portal-search input::placeholder { color: #9aa8ae; }
+  .portal-search input:focus { background: #fcfdfd; }
+
+  .portal-search-btn {
+    flex: 0 0 98px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 100%;
+    margin: 0;
+    border: 0;
+    border-left: 1px solid #2f6277;
+    background: linear-gradient(180deg, #4d8599 0%, #3b748c 100%);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    letter-spacing: 2px;
+    cursor: pointer;
+  }
+  .portal-search-btn:hover { background: linear-gradient(180deg, #437a8e, #2f6277); }
+
+  /* 纯 CSS 放大镜 */
+  .portal-search-ico {
+    position: relative;
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 1.5px solid #fff;
+    border-radius: 50%;
+  }
+  .portal-search-ico::after {
+    content: "";
+    position: absolute;
+    right: -5px;
+    bottom: -4px;
+    width: 6px;
+    height: 1.5px;
+    background: #fff;
+    transform: rotate(45deg);
+    transform-origin: left center;
+  }
+
+  .portal-disclaimer {
+    max-width: 760px;
+    margin: 15px auto 0;
+    color: #8a969c;
+    font-size: 11.5px;
+    line-height: 1.9;
+    text-align: center;
+  }
+
+  /* ---------- 内容区 ---------- */
+  .portal-section { padding: 28px 0 42px; }
+
+  .portal-section-hd {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--portal-line);
+  }
+  .portal-section-hd h2 {
+    margin: 0;
+    padding-left: 9px;
+    border-left: 3px solid var(--portal-blue-2);
+    color: #2b3f48;
+    font-family: "SimHei", "黑体", sans-serif;
+    font-size: 18px;
+    font-weight: normal;
+    letter-spacing: 1.5px;
+    line-height: 1.2;
+  }
+  .portal-section-hd span { color: var(--portal-muted); font-size: 11.5px; }
+
+  .portal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .portal-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-height: 102px;
+    padding: 15px 16px;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 2px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .05);
+    color: var(--portal-text);
+    text-decoration: none;
+    transition: border-color .16s ease, background .16s ease;
+  }
+  .portal-card:hover {
+    border-color: #b9c8cf;
+    background: #fdfdfd;
+    text-decoration: none;
+  }
+
+  /* 旧站点里偶尔会出现的轻微错位 */
+  .portal-card-offset { transform: translateY(2px) rotate(-.12deg); }
+
+  .portal-ico {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--portal-blue-soft);
+    border: 1px solid #d5e1e6;
+    border-radius: 2px;
+    color: var(--portal-blue-2);
+    font-family: "SimHei", "黑体", sans-serif;
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .portal-card-main { flex: 1 1 auto; min-width: 0; }
+  .portal-card-title {
+    display: block;
+    color: #2f3a40;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .portal-card-desc {
+    display: block;
+    margin-top: 4px;
+    color: #666;
+    font-size: 12px;
+    line-height: 1.75;
+  }
+  .portal-card-meta {
+    display: block;
+    margin-top: 7px;
+    color: var(--portal-faint);
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .portal-tag {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 0 5px;
+    border: 1px solid #cfd9de;
+    border-radius: 1px;
+    color: #6b7a82;
+    background: #f7f9fa;
+    font-size: 10px;
+    font-style: normal;
+    line-height: 15px;
+    vertical-align: 1px;
+  }
+  .portal-tag-ok { border-color: #bcd6c8; background: #f2f8f4; color: var(--portal-ok); }
+  .portal-tag-warn { border-color: #dcc7a8; background: #fbf6ed; color: #96662e; }
+  .portal-tag-bad { border-color: #d8b0a4; background: #fbf1ec; color: #a3543c; }
+
+  /* 数据冲突：日期用锈色，字距略乱 */
+  .portal-corrupt {
+    color: var(--portal-rust);
+    letter-spacing: .25px;
+  }
+
+  .portal-note {
+    margin-top: 12px;
+    color: #8a969c;
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  /* ---------- 右侧悬浮工具条 ---------- */
+  .portal-side {
+    position: fixed;
+    top: 50%;
+    right: 16px;
+    z-index: 40;
+    width: 58px;
+    transform: translateY(-50%);
+    border: 1px solid #2f6277;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .16);
+  }
+  .portal-side-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 64px;
+    padding: 8px 4px;
+    background: var(--portal-blue-2);
+    border-bottom: 1px solid rgba(255, 255, 255, .16);
+    color: #f2f7f8;
+    font-size: 12px;
+    line-height: 1.55;
+    text-align: center;
+    letter-spacing: .5px;
+    text-decoration: none;
+  }
+  .portal-side-item:hover { background: #2f6277; color: #fff; text-decoration: none; }
+  .portal-side-home {
+    background: #e8edef;
+    border-bottom: 0;
+    color: #5b6b73;
+  }
+  .portal-side-home:hover { background: #dbe3e7; color: #3c4a50; }
+
+  /* ---------- 页脚 ---------- */
+  .portal-footer {
+    background: #eef2f4;
+    border-top: 1px solid #d7e0e5;
+    padding: 26px 0 16px;
+    color: #6b7a82;
+    font-size: 11.5px;
+  }
+  .portal-footer-cols {
+    display: flex;
+    gap: 50px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+  }
+  .portal-footer-col { min-width: 170px; }
+  .portal-footer-col h3 {
+    margin: 0 0 7px;
+    color: #4f5c63;
+    font-family: "SimHei", "黑体", sans-serif;
+    font-size: 12px;
+    font-weight: normal;
+    letter-spacing: 1px;
+  }
+  .portal-footer-link {
+    display: block;
+    padding: 2px 0;
+    color: #75858c;
+    font-size: 11.5px;
+    cursor: default;
+  }
+
+  .portal-footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    border-top: 1px solid #dde5e8;
+    color: #8a969c;
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  /* ---------- 旧手机校验前：未开放入口只做标记，不改变原版式 ---------- */
+  .portal-card.is-locked { border-style: dashed; }
+  .portal-card.is-locked .portal-ico { color: #96662e; background: #fbf6ed; border-color: #dcc7a8; }
+
+  /* ---------- 小屏 ---------- */
+  @media (max-width: 1380px) {
+    .portal-side { display: none; }
+  }
+  @media (max-width: 980px) {
+    .portal-header-inner { flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+    .portal-nav { width: 100%; order: 3; }
+    .portal-nav a { flex: 1 1 auto; text-align: center; padding-top: 8px; padding-bottom: 8px; border-left: 0; border-right: 0; }
+    .portal-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .portal-hero { padding: 34px 0 26px; }
+    .portal-hero-kicker { font-size: 8.5px; letter-spacing: 2px; }
+    .portal-hero-title { font-size: 30px; letter-spacing: 6px; }
+    .portal-search { height: 46px; }
+    .portal-search-btn { flex-basis: 78px; font-size: 12px; letter-spacing: 1px; }
+    .portal-search-txt { display: none; }
+    .portal-nav a { padding-left: 5px; padding-right: 5px; font-size: 12px; }
+    .portal-grid { grid-template-columns: 1fr; }
+    .portal-section-hd span { width: 100%; }
+    .portal-footer-cols { gap: 24px; }
+  }
+</style>
+</head>
+<body class="portal-body">
+
+  <!-- ============ 顶部导航 ============ -->
+  <header class="portal-header">
+    <div class="portal-header-inner">
+      <a class="portal-logo" href="index.html">
+        南岙村网络资料备份
+        <small>NANAO VILLAGE ARCHIVE</small>
+      </a>
+
+      <nav class="portal-nav" aria-label="主导航">
+        <a class="portal-active" href="index.html">资料备份</a>
+        <a href="forum.html">海边人家</a>
+        <a href="village.html">南岙村官网</a>
+        <a href="chat.html">渔讯备份</a>
+        <a href="investigate.html">调查面板</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ 搜索区 ============ -->
+    <section class="portal-hero">
+      <div class="portal-wrap">
+        <div class="portal-hero-kicker">NANAO VILLAGE ARCHIVE · LOCAL MIRROR / 2014</div>
+        <h1 class="portal-hero-title">随海</h1>
+        <p class="portal-hero-sub">南岙村网络资料备份 · 本地缓存检索</p>
+
+        <form class="portal-search" action="search.html" method="get" role="search">
+          <label class="portal-sr" for="portal-q">检索档案</label>
+          <input id="portal-q" name="q" type="search" placeholder="输入姓名、地点、年份或档案编号" autocomplete="off">
+          <button class="portal-search-btn" type="submit" aria-label="检索">
+            <span class="portal-search-ico" aria-hidden="true"></span>
+            <span class="portal-search-txt">检索</span>
+          </button>
+        </form>
+
+        <p class="portal-disclaimer">声明：本系统仅为本地缓存备份，不接入互联网。部分 2011 年索引可能无法读取，检索结果以实际恢复内容为准。<br><span class="portal-corrupt">恢复小组备注：原机主留言指向「渔讯」备份。请先打开渔讯，读完林汐与阿礁的聊天；校验完成后，论坛与官网快照将同时开放。</span></p>
+      </div>
+    </section>
+
+    <!-- ============ 资料目录 ============ -->
+    <section class="portal-section">
+      <div class="portal-wrap">
+        <div class="portal-section-hd">
+          <h2>资料目录</h2>
+          <span>共 49 个主题 · 8 份必读档案 · 最后恢复 2014-06-08</span>
+        </div>
+
+        <div class="portal-grid">
+          <a class="portal-card" href="forum.html">
+            <span class="portal-ico" aria-hidden="true">帖</span>
+            <span class="portal-card-main">
+              <span class="portal-card-title">海边人家 · 论坛备份</span>
+              <span class="portal-card-desc">主题 49 · 帖子 1,204 · 最后归档 2014-06-08</span>
+              <span class="portal-card-meta" data-lock-meta>可访问 <i class="portal-tag portal-tag-ok">正常</i></span>
+            </span>
+          </a>
+
+          <a class="portal-card" href="village.html">
+            <span class="portal-ico" aria-hidden="true">官</span>
+            <span class="portal-card-main">
+              <span class="portal-card-title">南岙村官方网站 · 快照</span>
+              <span class="portal-card-desc">页面 8 · 公告 20 · 最后更新 2014-06-08</span>
+              <span class="portal-card-meta" data-lock-meta>可访问 <i class="portal-tag portal-tag-ok">正常</i></span>
+            </span>
+          </a>
+
+          <a class="portal-card" href="chat.html">
+            <span class="portal-ico" aria-hidden="true">讯</span>
+            <span class="portal-card-main">
+              <span class="portal-card-title">渔讯 · 聊天记录备份</span>
+              <span class="portal-card-desc">联系人 3 · 消息 56 · 备份者：旧手机</span>
+              <span class="portal-card-meta">部分消息无法恢复 <i class="portal-tag portal-tag-warn">部分恢复</i></span>
+            </span>
+          </a>
+
+          <a class="portal-card" href="dossier.html?id=A01">
+            <span class="portal-ico" aria-hidden="true">档</span>
+            <span class="portal-card-main">
+              <span class="portal-card-title">未编目档案</span>
+              <span class="portal-card-desc">8 份必读 · 来源不明 · 其中 2 份自祠堂夹层</span>
+              <span class="portal-card-meta">需要更高访问权限 <i class="portal-tag portal-tag-bad">受限</i></span>
+            </span>
+          </a>
+
+          <a class="portal-card" href="investigate.html">
+            <span class="portal-ico" aria-hidden="true">查</span>
+            <span class="portal-card-main">
+              <span class="portal-card-title">调查面板</span>
+              <span class="portal-card-desc">21 条资料 · 14 个时间线节点 · 本地记录</span>
+              <span class="portal-card-meta">自动保存，刷新不丢失 <i class="portal-tag">本地</i></span>
+            </span>
+          </a>
+
+          <a class="portal-card portal-card-offset" href="old.html">
+            <span class="portal-ico" aria-hidden="true">旧</span>
+            <span class="portal-card-main">
+              <span class="portal-card-title">旧帖索引（2011）</span>
+              <span class="portal-card-desc">目录 0 条 · 正文在数据迁移中丢失</span>
+              <span class="portal-card-meta">
+                <span class="portal-corrupt">缓存时间 2011-06-08　最后修改 2014-06-08</span>
+                <i class="portal-tag portal-tag-bad">未恢复</i>
+              </span>
+            </span>
+          </a>
+        </div>
+
+        <p class="portal-note">以上目录由恢复小组整理。部分条目存在重复计数，以实际打开页面为准。</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 右侧悬浮工具条 ============ -->
+  <aside class="portal-side" aria-label="快捷工具">
+    <a class="portal-side-item" href="about.html">简介<br>说明</a>
+    <a class="portal-side-item" href="investigate.html?tab=hints">提示</a>
+    <a class="portal-side-item" href="admin.html">管理<br>系统</a>
+    <a class="portal-side-item portal-side-home" href="index.html">返回<br>首页</a>
+  </aside>
+
+  <!-- ============ 页脚 ============ -->
+  <footer class="portal-footer">
+    <div class="portal-wrap">
+      <div class="portal-footer-cols">
+        <div class="portal-footer-col">
+          <h3>相关档案库</h3>
+          <span class="portal-footer-link">《南岙村志》第七卷</span>
+          <span class="portal-footer-link">随海节公告与名单</span>
+          <span class="portal-footer-link">旧码头文物点记录</span>
+          <span class="portal-footer-link">1998 年迁出记录</span>
+        </div>
+        <div class="portal-footer-col">
+          <h3>档案索引</h3>
+          <span class="portal-footer-link">档案检索</span>
+          <span class="portal-footer-link">公告归档</span>
+          <span class="portal-footer-link">南岙村志残页</span>
+          <span class="portal-footer-link">旧帖存档（2011）</span>
+          <span class="portal-footer-link">网站地图</span>
+        </div>
+        <div class="portal-footer-col">
+          <h3>系统说明</h3>
+          <span class="portal-footer-link">关于本备份</span>
+          <span class="portal-footer-link">网站管理系统</span>
+          <span class="portal-footer-link">调查记录</span>
+          <span class="portal-footer-link">联系信息中心</span>
+          <span class="portal-footer-link">页面不存在</span>
+        </div>
+      </div>
+
+      <div class="portal-footer-bottom">
+        <span>南岙村信息服务中心 · 本站为虚构作品中的网页，所载机构、人物与事件均不存在</span>
+        <span>建议使用 IE8 及以上浏览器浏览 · 最后更新 2014-06-08</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  /* 首页只负责提示与标记；真正的解锁判断在 core.js / engine.js 里。
+     进度保存在 localStorage['suihai_archive_v3']，刷新或返回首页后仍然有效。 */
+  (function () {
+    var raw = null;
+    try { raw = localStorage.getItem('suihai_archive_v3'); } catch (e) {}
+    var st = null;
+    try { st = raw ? JSON.parse(raw) : null; } catch (e) {}
+    var unlocked = !!(st && st.flags && st.flags.phoneRead);
+    var note = document.querySelector('.portal-disclaimer');
+    if (!unlocked) {
+      ['forum.html', 'village.html'].forEach(function (href) {
+        var a = document.querySelector('.portal-card[href="' + href + '"]');
+        if (!a) return;
+        a.classList.add('is-locked');
+        var meta = a.querySelector('[data-lock-meta]');
+        if (meta) meta.innerHTML = '需先读取渔讯备份 <i class="portal-tag portal-tag-warn">待校验</i>';
+      });
+      var chat = document.querySelector('.portal-card[href="chat.html"]');
+      if (chat) {
+        var cm = chat.querySelector('.portal-card-meta');
+        if (cm) cm.innerHTML = '建议先查看 <i class="portal-tag portal-tag-warn">旧手机</i>';
+      }
+    } else if (note) {
+      var span = note.querySelector('span');
+      if (span) span.innerHTML = '恢复小组备注：旧手机校验完成。论坛与官网快照已同时开放。';
+    }
+  })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,228 @@
+/* ============================================================
+   随海 · 深层页面（潮位 3–5）
+   ============================================================ */
+
+body.deep {
+  background: #050606;
+  color: #cfd2d1;
+  font-family: "Courier New", "Consolas", "SimSun", "宋体", monospace;
+  font-size: 15px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 18px;
+  line-height: 2.2;
+}
+body.deep::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 110%, rgba(40, 70, 80, .22), transparent 65%),
+    radial-gradient(ellipse 60% 40% at 50% -10%, rgba(30, 50, 60, .18), transparent 60%);
+}
+
+body.deep > #app {
+  width: 100%;
+  max-width: 640px;
+}
+
+.deep-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 620px;
+}
+.deep-kicker {
+  font-size: 10.5px;
+  letter-spacing: 4px;
+  color: #4b5658;
+  text-transform: uppercase;
+  margin-bottom: 34px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.deep-text { letter-spacing: .5px; }
+.deep-text p {
+  margin: 0 0 26px;
+  opacity: .9;
+  animation: deep-breathe 9s ease-in-out infinite;
+}
+.deep-text p:nth-child(2) { animation-delay: 1.6s; }
+.deep-text p:nth-child(3) { animation-delay: 3.2s; }
+.deep-text p:nth-child(4) { animation-delay: 4.8s; }
+.deep-text p:nth-child(5) { animation-delay: 6.4s; }
+@keyframes deep-breathe {
+  0%, 100% { opacity: .72; }
+  50% { opacity: 1; }
+}
+
+/* 第 3 级：文字重影 + 轻微模糊 */
+body.deep.tide-3 .deep-text {
+  text-shadow: 0 0 3px rgba(210, 220, 220, .18);
+  letter-spacing: 1px;
+}
+body.deep.tide-3 .deep-text p { filter: blur(.25px); }
+
+/* 第 4 级：青色重影 */
+body.deep.tide-4 .deep-text {
+  text-shadow: 1.2px 0 rgba(0, 200, 200, .38), -1.2px 0 rgba(0, 200, 200, .28);
+  letter-spacing: 1.4px;
+}
+body.deep.tide-4 .deep-text p { filter: blur(.35px); }
+
+/* 第 5 级：极简呼吸 */
+body.deep.tide-5 .deep-text {
+  letter-spacing: 2px;
+  text-align: center;
+}
+body.deep.tide-5 .deep-text p {
+  animation-duration: 14s;
+  opacity: .6;
+}
+
+/* ---------- 深层页脚 / 前进链接 ---------- */
+.deep-foot {
+  margin-top: 54px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #4d5a5c;
+  font-family: "Microsoft YaHei", sans-serif;
+  letter-spacing: 1px;
+}
+.deep-foot a { color: #617072; }
+.deep-foot a:hover { color: #a9b6b6; text-decoration: none; }
+
+/* 几乎不可见的“。”链接 */
+.dot-link {
+  color: #1c2020;
+  font-size: 18px;
+  letter-spacing: 0;
+  text-decoration: none;
+  cursor: default;
+}
+.dot-link:hover { color: #8a9a9a; text-decoration: none; }
+.dot-link::selection { background: #2a3434; color: #cfe; }
+
+/* 单行收束 */
+.deep-single {
+  text-align: center;
+  font-size: 17px;
+  letter-spacing: 3px;
+  line-height: 2.6;
+  opacity: .82;
+  animation: deep-breathe 12s ease-in-out infinite;
+}
+.deep-single .dot-link { font-size: 20px; }
+
+/* 收束页（bridge） */
+body.bridge { background: #000; color: #d7d9d8; }
+.bridge-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  text-align: center;
+  font-family: "宋体", "SimSun", serif;
+}
+.bridge-wrap h1 {
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+  letter-spacing: 6px;
+  color: #5a6668;
+  font-weight: normal;
+  margin-bottom: 30px;
+}
+.bridge-wrap p {
+  font-size: 17px;
+  line-height: 2.4;
+  letter-spacing: 2px;
+  margin-bottom: 26px;
+  opacity: .85;
+}
+.bridge-wrap .bridge-back {
+  margin-top: 50px;
+  font-family: "Microsoft YaHei", sans-serif;
+  font-size: 12.5px;
+  letter-spacing: 1px;
+}
+.bridge-wrap .bridge-back a { color: #7c8a8b; }
+.bridge-wrap .bridge-back a:hover { color: #cfd9d9; }
+.bridge-wrap .tiny { font-size: 11px; color: #3d4546; letter-spacing: 1px; margin-top: 40px; }
+
+/* 尾声页补充 */
+.bridge-final {
+  font-family: "SimSun", "宋体", serif;
+  font-size: 17px;
+  line-height: 2.4;
+  letter-spacing: 2px;
+  text-align: center;
+  color: #d7d3c8;
+  margin-top: 34px;
+  opacity: .9;
+}
+body.bridge .bridge-wrap p { text-align: left; }
+body.bridge .bridge-final { text-align: center; }
+
+/* ============================================================
+   卷轴背面 / 访问者登记表
+   ============================================================ */
+body.deep .scroll-wrap { max-width: 680px; }
+.scroll-meta {
+  font-family: "Courier New", monospace;
+  font-size: 10.5px;
+  letter-spacing: 1px;
+  color: #4d5a5c;
+  margin-bottom: 34px;
+  line-height: 1.9;
+}
+.scroll-tail {
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top: 1px dashed #2c383b;
+  font-size: 16px;
+  letter-spacing: 2px;
+  color: #d7d3c8;
+  text-align: center;
+}
+.scroll-wrap .deep-text p { font-size: 15.5px; }
+
+.visitor-wrap { max-width: 660px; }
+.visitor-card {
+  background: #0d1112;
+  border: 1px solid #2a3436;
+  padding: 26px 28px 22px;
+  margin-bottom: 22px;
+}
+.visitor-card h1 {
+  font-family: "SimSun", "宋体", serif;
+  font-size: 20px;
+  font-weight: normal;
+  letter-spacing: 4px;
+  color: #d9dbd7;
+  margin-bottom: 18px;
+}
+.visitor-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.visitor-table th, .visitor-table td {
+  border-bottom: 1px solid #232c2e;
+  padding: 8px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+.visitor-table th { width: 40%; color: #6d7f82; font-weight: normal; letter-spacing: 1px; }
+.visitor-table td { color: #c7cecc; font-family: "Courier New", monospace; font-size: 12.5px; }
+.visitor-extra { margin-top: 16px; padding-top: 12px; border-top: 1px dashed #2c383b; }
+.visitor-extra p { font-size: 12px; color: #7f8f91; margin: 4px 0; font-family: "Microsoft YaHei", sans-serif; }
+.visitor-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: "Microsoft YaHei", sans-serif;
+  font-size: 12px;
+}
+.visitor-actions a { color: #95a5a6; padding: 7px 12px; border: 1px solid #2c383b; }
+.visitor-actions a:hover { color: #dfe6e2; border-color: #5a6d70; text-decoration: none; }
+.visitor-foot { margin-top: 34px; font-size: 11px; color: #3d4a4c; letter-spacing: 1px; text-align: center; }

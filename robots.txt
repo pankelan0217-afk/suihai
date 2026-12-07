@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /panel.html
+Disallow: /dossier.html
+Disallow: /scroll.html
+Disallow: /visitor.html
+
+# 恢复小组备注：/data/2014/ 不在公开站点目录中。
+# 如需核对，请查阅 index.html 的恢复日志。

@@ -1,0 +1,231 @@
+/* ============================================================
+   随海 · 南岙村版 — 基础样式 / 公共组件
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  color: #222;
+  background: #fff;
+  font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+img { border: 0; max-width: 100%; vertical-align: middle; }
+
+a { color: #1a5f8a; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+button, input, textarea, select { font-family: inherit; font-size: inherit; color: inherit; }
+
+h1, h2, h3, h4, p { margin: 0; }
+
+.hidden { display: none !important; }
+.muted { color: #7c8a91; }
+.center { text-align: center; }
+.nowrap { white-space: nowrap; }
+
+::selection { background: #2f5d73; color: #fff; }
+
+/* ---------- 页脚“你还在看。” ---------- */
+.watch-note {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  color: #8a8f92;
+  letter-spacing: 2px;
+  min-height: 1em;
+}
+body.watch-on .watch-note { animation: watch-in 3s ease-in forwards; }
+@keyframes watch-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- 涂黑 / 可选中显现的删改痕迹 ---------- */
+.redact {
+  background: #17181a;
+  color: #17181a;
+  padding: 0 2px;
+  border-radius: 1px;
+  cursor: text;
+}
+.redact::selection { background: #2f5d73; color: #fff; }
+.redact *::selection { background: #2f5d73; color: #fff; }
+
+/* ---------- 旧照片：降低清晰度、噪点、偏色 ---------- */
+.photo-old {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+  background: #ddd;
+}
+.photo-old > img {
+  display: block;
+  width: 100%;
+  filter: contrast(.9) brightness(.9) saturate(.78) sepia(.08);
+}
+.photo-old::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .26;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.photo-old::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: .5;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .035) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(30, 24, 12, .22) 100%);
+}
+.photo-old figcaption,
+.photo-old .cap {
+  position: relative;
+  z-index: 3;
+}
+
+/* 帖子03 图片刷新时的瞬间变暗 / 微放大 */
+.photo-old.is-flash > img {
+  animation: photo-dim 1.6s ease-out both;
+}
+@keyframes photo-dim {
+  0% { filter: brightness(.82) contrast(.9) saturate(.7) sepia(.1); transform: scale(1.022); }
+  35% { filter: brightness(.86) contrast(.9) saturate(.72) sepia(.1); transform: scale(1.014); }
+  100% { filter: brightness(.9) contrast(.9) saturate(.78) sepia(.08); transform: scale(1); }
+}
+
+/* ---------- 潮位崩坏效果（第 1–4 级） ---------- */
+body.tide-1 .bbs-shell,
+body.tide-1 .site-shell {
+  animation: tide-shake 200ms steps(2, end) 1;
+}
+@keyframes tide-shake {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(.7px, -.4px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* 第 1 级：清空输入框式的光标不规律 */
+body.tide-1 input, body.tide-1 textarea { caret-color: #2f5d73; }
+
+/* 第 2 级：个别区块轻微倾斜 */
+.fx-tilt { transform: rotate(-.28deg); }
+.fx-tilt-alt { transform: rotate(.22deg); }
+
+/* 第 3 / 4 级：水波纹流动感 */
+body.tide-3::before,
+body.tide-4::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .1;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 108%, rgba(210, 230, 235, .9), transparent 62%),
+    repeating-radial-gradient(ellipse 100% 60% at 50% 110%, rgba(90, 120, 132, .28) 0 2px, transparent 2px 30px);
+  animation: tide-ripple 11s linear infinite;
+}
+body.tide-4::before { opacity: .18; animation-duration: 7s; }
+@keyframes tide-ripple {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 0 0, 0 -120px; }
+}
+
+body.tide-3 .fx-blur { filter: blur(.4px); }
+body.tide-3 .fx-spacing { letter-spacing: .3px; }
+body.tide-3 .fx-spacing-neg { letter-spacing: -.3px; }
+
+/* 第 4 级：青色重影 */
+body.tide-4 .corruptible,
+body.tide-4 .fx-cyan {
+  text-shadow: 1px 0 rgba(0, 190, 190, .5), -1px 0 rgba(190, 60, 40, .2);
+}
+body.tide-4 .fx-ghost { text-shadow: .6px 0 rgba(0, 200, 200, .55), -.6px 0 rgba(0, 200, 200, .35); }
+
+/* 第 5 级：极简、呼吸 */
+body.tide-5 { background: #000; }
+body.tide-5 .bbs-shell, body.tide-5 .site-shell { opacity: .55; }
+
+/* ---------- 通用小部件 ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.kbd {
+  display: inline-block;
+  padding: 0 5px;
+  border: 1px solid #b9c4ca;
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  background: #f7f9fa;
+  font-family: "Courier New", monospace;
+  font-size: .9em;
+}
+
+/* 打印 / 降低动态效果 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+/* ============================================================
+   检索词 / 进度条 / 小部件（v2）
+   ============================================================ */
+.kw {
+  color: #b4482f;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(180, 72, 47, .55);
+  padding: 0 1px;
+  cursor: pointer;
+}
+.kw:hover { color: #8d2d18; background: rgba(180, 72, 47, .09); }
+.kw:focus-visible { outline: 2px solid rgba(180, 72, 47, .5); outline-offset: 1px; }
+
+/* 正文中的检索词：只轻微加粗，不做颜色与下划线提示 */
+.kwb { font-weight: 600; color: inherit; }
+
+.progress {
+  height: 6px;
+  background: #dde6ea;
+  border: 1px solid #c9d5db;
+  margin: 8px 0 10px;
+  overflow: hidden;
+}
+.progress > span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #2f5d73, #6b98a8);
+  transition: width .6s ease;
+}
+
+/* 潮位 2：轻微滚动延迟 */
+.scroll-hiccup { transform: translateY(3px); transition: transform .18s ease-out; }
+
+/* 无照片占位 */
+.no-photo {
+  height: 167px;
+  background: linear-gradient(160deg, #eef4fa, #d6e2ef);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #8ba0b5;
+  font-size: 11px;
+}
+.no-photo svg { width: 72px; height: 86px; }

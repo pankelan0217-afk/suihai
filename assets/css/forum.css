@@ -1,0 +1,832 @@
+/* ============================================================
+   随海 · 海边人家 BBS / 渔讯聊天 / 旧帖存档
+   ============================================================ */
+
+body.forum {
+  background: #e6ecef url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M0 0h6v6H0z' fill='%23e6ecef'/%3E%3Cpath d='M0 3h6M3 0v6' stroke='%23dfe6e9' stroke-width='.5'/%3E%3C/svg%3E");
+  font-family: "宋体", "SimSun", "Songti SC", "Microsoft YaHei", serif;
+  font-size: 14px;
+  color: #2a3a42;
+}
+
+/* ---------- 顶部细条 ---------- */
+.bbs-topbar {
+  background: #f0f4f6;
+  border-bottom: 1px solid #cfdade;
+  font-size: 12px;
+  color: #6e7f87;
+  font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+}
+.bbs-topbar .in {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 3px 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.bbs-topbar a { color: #55707d; margin-left: 12px; }
+
+/* ---------- 站头 ---------- */
+.bbs-head {
+  background: #fff;
+  border-bottom: 1px solid #d3dee3;
+  box-shadow: 0 1px 0 #eef4f6;
+}
+.bbs-head .in {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px 12px 14px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.bbs-brand { display: flex; align-items: flex-end; gap: 14px; }
+.bbs-logo {
+  font-family: "SimHei", "黑体", "Microsoft YaHei", sans-serif;
+  font-size: 34px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: #23485a;
+  line-height: 1;
+  text-shadow: 1px 1px 0 #c7d7de;
+}
+.bbs-brand .en {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #8ba0aa;
+  text-transform: uppercase;
+}
+.bbs-sub {
+  font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+  font-size: 12px;
+  color: #7b8c94;
+  letter-spacing: .5px;
+}
+.bbs-search { display: flex; align-items: center; gap: 0; }
+.bbs-search input {
+  width: 190px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid #b9c8ce;
+  border-right: 0;
+  border-radius: 2px 0 0 2px;
+  background: #fff;
+  font-size: 12px;
+}
+.bbs-search button {
+  height: 28px;
+  padding: 0 14px;
+  border: 1px solid #2f5d73;
+  border-radius: 0 2px 2px 0;
+  background: linear-gradient(#4d7f93, #33667c);
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+.bbs-search button:hover { background: linear-gradient(#5b8fa3, #3a7289); }
+
+/* ---------- 导航 ---------- */
+.bbs-nav {
+  background: linear-gradient(#3a6678, #24495b);
+  border-bottom: 1px solid #1b3947;
+  font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+}
+.bbs-nav .in {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 12px;
+  display: flex;
+  align-items: stretch;
+  min-height: 36px;
+  flex-wrap: wrap;
+}
+.bbs-nav a {
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  color: #e8f0f4;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  border-left: 1px solid rgba(255, 255, 255, .12);
+}
+.bbs-nav a:first-child { border-left: 0; }
+.bbs-nav a:hover { background: rgba(255, 255, 255, .1); text-decoration: none; }
+.bbs-nav a.on { background: #e6ecef; color: #23485a; font-weight: bold; }
+.bbs-nav .online {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  color: #cfe0e7;
+  font-size: 12px;
+  letter-spacing: .5px;
+}
+.bbs-nav .online b { color: #ffe9a8; font-weight: normal; margin: 0 2px; }
+
+/* ---------- 外壳 / 面包屑 ---------- */
+.bbs-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 12px 36px;
+}
+.bbs-crumb {
+  padding: 9px 2px;
+  font-family: "Microsoft YaHei", sans-serif;
+  font-size: 12px;
+  color: #7d8d95;
+}
+.bbs-crumb a { color: #5c7884; }
+.bbs-crumb .sep { margin: 0 5px; color: #a9b6bc; }
+
+.bbs-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.bbs-main { flex: 1 1 auto; min-width: 0; }
+.bbs-side { flex: 0 0 228px; }
+
+/* ---------- 侧栏 ---------- */
+.side-box {
+  background: #fff;
+  border: 1px solid #cbd8de;
+  margin-bottom: 12px;
+}
+.side-hd {
+  padding: 6px 10px;
+  background: linear-gradient(#f4f8fa, #e6edf1);
+  border-bottom: 1px solid #d2dde2;
+  font-family: "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  color: #2b5162;
+}
+.side-bd { padding: 9px 10px; font-size: 12px; color: #55676f; line-height: 2; }
+.side-bd .row { display: flex; justify-content: space-between; gap: 8px; }
+.side-bd .row b { color: #2b5162; }
+.side-bd a { display: block; color: #3d6779; }
+.side-bd .online-line { color: #33505c; }
+.side-bd .online-line b { color: #b4482f; }
+.side-note { font-size: 11px; color: #8b9aa1; line-height: 1.7; }
+
+/* ---------- 版块标题条 ---------- */
+.board-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  background: linear-gradient(#f7fafb, #e9f0f3);
+  border: 1px solid #cbd8de;
+  border-bottom: 0;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+.board-hd h2 {
+  margin: 0;
+  font-size: 15px;
+  color: #23485a;
+  letter-spacing: 1px;
+}
+.board-hd h2 small {
+  font-weight: normal;
+  font-size: 11px;
+  color: #8b9aa1;
+  margin-left: 8px;
+  letter-spacing: 0;
+}
+.board-hd .tools { font-size: 12px; color: #8b9aa1; }
+
+/* ---------- 帖子列表 ---------- */
+.thread-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid #cbd8de;
+  font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+}
+.thread-table thead th {
+  padding: 7px 10px;
+  background: #eff5f7;
+  border-bottom: 1px solid #d3dee3;
+  font-size: 12px;
+  font-weight: normal;
+  color: #6b7f88;
+  text-align: left;
+  white-space: nowrap;
+}
+.thread-table tbody td {
+  padding: 10px;
+  border-bottom: 1px solid #e6edf0;
+  font-size: 13px;
+  vertical-align: middle;
+}
+.thread-table tbody tr:last-child td { border-bottom: 0; }
+.thread-table tbody tr:nth-child(even) td { background: #fbfcfc; }
+.thread-table tbody tr:hover td { background: #f2f7f9; }
+.thread-table .c-icon { width: 34px; text-align: center; color: #9fb0b8; font-size: 15px; }
+.thread-table .c-title { min-width: 220px; }
+.thread-table .c-author { width: 92px; color: #6b7f88; font-size: 12px; white-space: nowrap; }
+.thread-table .c-count { width: 76px; text-align: right; font-size: 12px; color: #7c8d95; white-space: nowrap; }
+.thread-table .c-last { width: 132px; font-size: 12px; color: #8a9aa2; white-space: nowrap; }
+.thread-title-link {
+  color: #1f5a78;
+  font-size: 13.5px;
+}
+.thread-title-link:hover { color: #0f3f57; }
+.thread-title-link:visited { color: #5d4a7a; }
+.tag {
+  display: inline-block;
+  margin-right: 5px;
+  padding: 0 4px;
+  border: 1px solid #d9a08f;
+  border-radius: 2px;
+  background: #fdf1ec;
+  color: #b4482f;
+  font-size: 10px;
+  line-height: 15px;
+  vertical-align: 1px;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+.tag.gray { border-color: #b9c6cc; background: #f2f6f8; color: #6b7f88; }
+.tag.blue { border-color: #9db9cb; background: #eef5fa; color: #2b6485; }
+.t-title-row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.t-sub { display: block; margin-top: 3px; font-size: 11px; color: #93a2a9; font-family: "宋体", serif; }
+
+/* 搜索 / 提示面板 */
+.notice-panel {
+  border: 1px solid #cbd8de;
+  background: #fff;
+  padding: 18px 20px;
+  font-family: "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  color: #55676f;
+}
+.notice-panel .big { font-size: 15px; color: #23485a; margin-bottom: 8px; }
+.notice-panel .creepy { margin-top: 10px; color: #6d5a52; font-family: "宋体", serif; }
+.notice-panel .result-list { margin: 10px 0 0; padding: 0; list-style: none; }
+.notice-panel .result-list li { padding: 6px 0; border-bottom: 1px dotted #dde5e8; }
+.notice-panel .result-list li:last-child { border-bottom: 0; }
+
+/* ---------- 帖子详情 ---------- */
+.thread-title-bar {
+  background: #fff;
+  border: 1px solid #cbd8de;
+  border-bottom: 0;
+  padding: 13px 16px 12px;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+.thread-title-bar h1 {
+  font-size: 18px;
+  color: #1e3f50;
+  line-height: 1.5;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+.thread-meta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #7f9098;
+}
+.thread-meta b { color: #54707c; font-weight: normal; }
+.thread-meta .views { color: #b4482f; }
+.thread-meta .views b { color: #b4482f; }
+
+.post {
+  display: grid;
+  grid-template-columns: 152px 1fr;
+  background: #fff;
+  border: 1px solid #cbd8de;
+  margin-bottom: -1px;
+}
+.post-user {
+  border-right: 1px solid #e0e8ec;
+  background: #f4f8f9;
+  padding: 14px 10px;
+  text-align: center;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+.avatar {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 8px;
+  border: 1px solid #b9c9d0;
+  background: linear-gradient(160deg, #cfe0e7, #8fb0bd);
+  color: #fff;
+  font-family: "SimHei", sans-serif;
+  font-size: 26px;
+  line-height: 62px;
+  text-align: center;
+  overflow: hidden;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .2);
+}
+.avatar.admin { background: linear-gradient(160deg, #d8b48c, #9c6b3f); }
+.avatar.wave {
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, .5), transparent 45%),
+    linear-gradient(160deg, #5e8b9c, #2f5d73);
+}
+.post-user .u-name { font-size: 13px; color: #23485a; font-weight: bold; }
+.post-user .u-name a { color: #23485a; }
+.post-user .u-title { font-size: 11px; color: #8b9aa1; margin-top: 2px; }
+.post-user .u-stat { margin-top: 8px; font-size: 11px; color: #8b9aa1; line-height: 1.7; }
+.post-main { padding: 12px 18px 14px; min-width: 0; }
+.post-hd {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px dashed #dbe4e8;
+  font-size: 12px;
+  color: #8b9aa1;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+.post-hd .floor { color: #b4482f; }
+.post-hd .floor.admin-floor { color: #9c6b3f; }
+.post-body {
+  padding-top: 10px;
+  font-size: 15px;
+  line-height: 2;
+  color: #26363e;
+  word-break: break-word;
+}
+.post-body p { margin: 0 0 10px; }
+.post-body p:last-child { margin-bottom: 0; }
+.post-body .quote-line {
+  margin: 8px 0;
+  padding: 6px 10px;
+  border-left: 3px solid #c4d3da;
+  background: #f6f9fa;
+  color: #5c6f78;
+  font-size: 13px;
+}
+.post-body em { font-style: normal; color: #8a5a3f; }
+.post-body .small { font-size: 12px; color: #8b9aa1; }
+.post-sign {
+  margin-top: 12px;
+  padding-top: 7px;
+  border-top: 1px dashed #e2eaed;
+  font-size: 12px;
+  color: #8fa0a8;
+  font-family: "宋体", serif;
+}
+.admin-badge {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 4px;
+  border: 1px solid #caa26f;
+  border-radius: 2px;
+  background: #fbf3e6;
+  color: #9c6b3f;
+  font-size: 10px;
+  line-height: 15px;
+  vertical-align: 1px;
+}
+.deleted {
+  color: #9aa7ad;
+  font-style: normal;
+  font-family: "宋体", serif;
+}
+.edited {
+  color: #a9a09a;
+  font-size: 11px;
+  margin-left: 8px;
+}
+
+/* 帖子 03 图片 */
+.figure-list { margin: 12px 0 4px; display: grid; gap: 16px; }
+.figure-list figure {
+  margin: 0;
+  border: 1px solid #d8e0e4;
+  padding: 5px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .07);
+  max-width: 560px;
+}
+.figure-list .photo-old { width: 100%; }
+.figure-list figcaption {
+  padding: 6px 4px 2px;
+  font-size: 12px;
+  color: #6e7f87;
+  font-family: "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+}
+.figure-list .fig-alt { color: #8b9aa1; }
+.figure-list .fig-alt.changed { color: #9c4a35; }
+.figure-list .img-fail {
+  display: block;
+  padding: 30px 10px;
+  background: #f4f6f7;
+  color: #9aa7ad;
+  font-size: 12px;
+  text-align: center;
+}
+.figure-list .zoom { cursor: zoom-in; }
+
+/* 链接式回复 */
+.reply-link {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid #b9c9d0;
+  background: #f3f8fa;
+  border-radius: 2px;
+  font-size: 12px;
+  color: #2f5d73;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+.reply-link:hover { background: #e6f0f4; text-decoration: none; }
+
+/* 帖子底部翻页 / 返回 */
+.thread-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0 0;
+  font-family: "Microsoft YaHei", sans-serif;
+  font-size: 12px;
+  color: #7f9098;
+  flex-wrap: wrap;
+}
+.thread-nav a { color: #2f5d73; }
+
+/* 在线人数变化时的提示 */
+.online-zero { color: #8a5a3f; }
+
+/* ---------- 页脚 ---------- */
+.bbs-foot {
+  margin-top: 26px;
+  padding: 14px 12px 26px;
+  border-top: 1px solid #cfdade;
+  background: #eef3f5;
+  font-family: "Microsoft YaHei", sans-serif;
+  font-size: 12px;
+  color: #7b8c94;
+  text-align: center;
+  line-height: 2;
+}
+.bbs-foot a { color: #55707d; margin: 0 6px; }
+.bbs-foot .copy { color: #94a3aa; font-size: 11px; }
+
+/* ---------- 渔讯聊天记录 ---------- */
+body.chat { background: #dfe5e8; }
+.im-shell { max-width: 760px; margin: 0 auto; padding: 18px 12px 40px; }
+.im-titlebar {
+  font-family: "Microsoft YaHei", sans-serif;
+  font-size: 12px;
+  color: #7b8c94;
+  margin-bottom: 10px;
+  text-align: center;
+}
+.im-titlebar a { color: #55707d; }
+.im-frame {
+  max-width: 460px;
+  margin: 0 auto;
+  background: #f0f3f4;
+  border: 1px solid #aab9c1;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(40, 60, 70, .18);
+}
+.im-hd {
+  padding: 9px 14px;
+  background: linear-gradient(#4a7688, #2f5d73);
+  color: #fff;
+  font-family: "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.im-hd .sub { font-size: 11px; color: #cfe0e7; }
+.im-log { padding: 14px 14px 18px; }
+.im-date {
+  margin: 14px 0 10px;
+  text-align: center;
+  font-size: 11px;
+  color: #8a9aa2;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+.im-date:first-child { margin-top: 0; }
+.msg { display: flex; margin-bottom: 12px; gap: 8px; align-items: flex-start; }
+.msg.right { flex-direction: row-reverse; }
+.msg > div:not(.face) { flex: 1 1 auto; min-width: 0; }
+.msg.right > div:not(.face) { text-align: right; }
+.msg .face {
+  flex: 0 0 34px;
+  width: 34px; height: 34px;
+  border-radius: 3px;
+  background: #b9cbd3;
+  color: #fff;
+  font-family: "SimHei", sans-serif;
+  font-size: 15px;
+  line-height: 34px;
+  text-align: center;
+}
+.msg.right .face { background: #7fa3b3; }
+.msg .bubble {
+  display: inline-block;
+  max-width: 100%;
+  padding: 8px 11px;
+  background: #fff;
+  border: 1px solid #cdd8dd;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #2a3a42;
+  font-family: "宋体", "SimSun", serif;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.msg.right .bubble { background: #d6efc4; border-color: #b7d9a1; }
+.msg .who {
+  font-size: 11px;
+  color: #8a9aa2;
+  margin-bottom: 3px;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+.im-foot {
+  padding: 10px 14px 14px;
+  font-size: 11px;
+  color: #8a9aa2;
+  text-align: center;
+  font-family: "Microsoft YaHei", sans-serif;
+  border-top: 1px solid #dde5e8;
+}
+.im-foot a { color: #55707d; }
+.ts-jump { animation: ts-jump .5s steps(2) 2; }
+@keyframes ts-jump { 0% { opacity: 1; } 50% { opacity: .35; } 100% { opacity: 1; } }
+
+/* ---------- 旧帖存档（2011） ---------- */
+body.old { background: #e7e3d8; }
+.old-shell { max-width: 820px; margin: 0 auto; padding: 20px 12px 50px; }
+.old-frame {
+  background: #f6f1e4;
+  border: 1px solid #cfc6ae;
+  box-shadow: 0 2px 10px rgba(80, 70, 40, .12);
+  padding: 26px 30px 34px;
+  font-family: "宋体", "SimSun", serif;
+  color: #4a4232;
+}
+.old-frame .old-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 2px solid #b9ad90;
+  padding-bottom: 8px;
+  margin-bottom: 18px;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+.old-frame .old-top h1 { font-size: 20px; color: #4a4232; letter-spacing: 2px; }
+.old-frame .old-top .meta { font-size: 11px; color: #8a7f66; }
+.old-post {
+  padding: 14px 0;
+  border-bottom: 1px dashed #cdc3aa;
+}
+.old-post:last-of-type { border-bottom: 0; }
+.old-post h2 {
+  font-size: 16px;
+  color: #5a4a32;
+  margin-bottom: 4px;
+}
+.old-post .oline { font-size: 12px; color: #8a7f66; font-family: "Microsoft YaHei", sans-serif; }
+.old-post .otext { margin-top: 8px; font-size: 14px; line-height: 1.9; }
+.old-post .oreply {
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, .5);
+  border-left: 2px solid #cfc6ae;
+  font-size: 13px;
+  color: #6a5f48;
+}
+.old-post .deleted-note { color: #9b8f74; font-size: 13px; }
+.old-post .weird-time { color: #a3543c; }
+.old-foot {
+  margin-top: 20px;
+  padding-top: 10px;
+  border-top: 2px solid #b9ad90;
+  font-size: 11px;
+  color: #8a7f66;
+  font-family: "Microsoft YaHei", sans-serif;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.old-foot a { color: #6d5f45; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 860px) {
+  .bbs-layout { display: block; }
+  .bbs-side { margin-top: 14px; }
+  .bbs-head .in { padding: 12px; }
+  .bbs-logo { font-size: 26px; }
+  .bbs-nav a { padding: 0 12px; font-size: 13px; }
+  .bbs-nav .online { display: none; }
+}
+@media (max-width: 640px) {
+  .post { grid-template-columns: 1fr; }
+  .post-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    border-right: 0;
+    border-bottom: 1px solid #e0e8ec;
+    padding: 9px 12px;
+  }
+  .post-user .avatar { width: 36px; height: 36px; line-height: 34px; font-size: 16px; margin: 0; }
+  .post-user .u-stat { display: none; }
+  .post-user .u-title { margin: 0; }
+  .post-main { padding: 10px 12px 12px; }
+  .thread-table .c-author, .thread-table .c-last, .thread-table .c-icon { display: none; }
+  .thread-table .c-count { width: 58px; }
+  .im-frame { border-radius: 0; }
+  .old-frame { padding: 18px 16px 26px; }
+}
+
+/* ============================================================
+   论坛 v2：引导面板 / 检索结果 / 已找到旧帖 / 线索册 / 村志
+   ============================================================ */
+.bbs-search { position: relative; flex-wrap: wrap; justify-content: flex-end; }
+.bbs-search-tip {
+  flex: 0 0 100%;
+  text-align: right;
+  font-size: 10px;
+  line-height: 1.4;
+  color: #93a2a9;
+  letter-spacing: .5px;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+
+.guide-panel {
+  background: #fbf7ee;
+  border: 1px solid #d8c9a8;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+.guide-panel .gp-hd {
+  font-size: 14px;
+  color: #7a5a2c;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+.guide-panel .gp-body { display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; color: #5f5643; line-height: 1.85; }
+.guide-panel .gp-body b {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  line-height: 18px;
+  text-align: center;
+  background: #b4482f;
+  color: #fff;
+  font-weight: normal;
+  border-radius: 2px;
+  margin-right: 7px;
+  font-size: 11px;
+}
+.guide-panel .gp-foot { margin-top: 10px; padding-top: 8px; border-top: 1px dashed #d8c9a8; font-size: 12px; }
+.guide-panel .gp-foot a { color: #8a5a2c; }
+
+.search-result-panel {
+  background: #fff;
+  border: 1px solid #cbd8de;
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+.search-result-panel .sr-hd { font-size: 15px; color: #23485a; margin-bottom: 5px; }
+.search-result-panel .sr-meta { font-size: 12px; color: #6b7f88; line-height: 1.9; }
+.search-result-panel .sr-meta .red { color: #a3543c; }
+.search-result-panel .sr-list { margin: 9px 0 0; padding: 0; list-style: none; }
+.search-result-panel .sr-list li {
+  padding: 7px 0;
+  border-bottom: 1px dotted #e0e8ec;
+  font-size: 13px;
+  line-height: 1.9;
+}
+.search-result-panel .sr-list li:last-child { border-bottom: 0; }
+.search-result-panel .sr-list li.is-hidden { background: #fdf8f2; margin: 0 -8px; padding-left: 8px; padding-right: 8px; }
+.search-result-panel .sr-list .muted { font-size: 11.5px; }
+.search-result-panel .sr-hint { margin-top: 9px; padding-top: 8px; border-top: 1px dashed #e0e8ec; font-size: 11.5px; color: #8b9aa1; }
+
+.found-panel { margin-top: 14px; }
+.found-panel .fp-hd {
+  padding: 7px 10px;
+  background: linear-gradient(#eef5f8, #e1ebef);
+  border: 1px solid #cbd8de;
+  border-bottom: 0;
+  font-family: "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  color: #2b5162;
+  display: flex;
+  justify-content: space-between;
+}
+.found-panel .fp-count { font-size: 11px; color: #7f9098; }
+.found-panel.stop-panel .fp-hd { background: #f6efe4; border-color: #ddd0b8; color: #7a5a2c; }
+.found-note {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border: 1px dashed #d8c9a8;
+  background: #fdf9f2;
+  font-family: "Microsoft YaHei", sans-serif;
+  font-size: 12px;
+  color: #7a6a4d;
+}
+.found-note b { color: #a3543c; }
+
+/* 线索册 */
+.notes-shell {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 12px 40px;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+.notes-crumb { padding: 9px 2px; font-size: 12px; color: #7d8d95; }
+.notes-crumb a { color: #5c7884; }
+.notes-hd {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #b9c9d0;
+  margin-bottom: 16px;
+}
+.notes-hd h1 { font-size: 22px; color: #23485a; letter-spacing: 2px; }
+.notes-sub { font-size: 11px; color: #8b9aa1; }
+.notes-grid { display: flex; gap: 14px; align-items: flex-start; }
+.notes-main { flex: 1 1 auto; min-width: 0; }
+.notes-side { flex: 0 0 260px; }
+.notes-box {
+  background: #fff;
+  border: 1px solid #cbd8de;
+  margin-bottom: 12px;
+}
+.notes-box-hd {
+  padding: 7px 12px;
+  background: linear-gradient(#f4f8fa, #e6edf1);
+  border-bottom: 1px solid #d2dde2;
+  font-size: 13px;
+  color: #2b5162;
+  display: flex;
+  justify-content: space-between;
+}
+.notes-box .notes-progress { padding: 10px 12px; }
+.notes-progress .np-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: #6b7f88;
+  padding: 3px 0;
+}
+.notes-progress .np-row b { color: #2b5162; font-weight: normal; }
+.notes-list { margin: 0; padding: 4px 12px 10px; list-style: none; }
+.notes-list li {
+  padding: 9px 0;
+  border-bottom: 1px dotted #e0e8ec;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.notes-list li:last-child { border-bottom: 0; }
+.notes-list .nl-meta { display: block; font-size: 11px; color: #8b9aa1; }
+.notes-list .nl-keys { display: block; font-size: 11.5px; color: #6b7f88; margin-top: 2px; }
+.notes-list .nl-keys .kw { font-size: 11.5px; }
+.notes-list.search-log li { display: flex; justify-content: space-between; gap: 10px; }
+.notes-empty { padding: 14px 12px; font-size: 12px; color: #8b9aa1; }
+.hint-box p { padding: 10px 12px 0; font-size: 12.5px; line-height: 1.9; color: #4d5f6a; }
+.hint-box .hint-sub { padding: 8px 12px 12px; font-size: 11.5px; color: #8b9aa1; border-top: 1px dashed #e0e8ec; margin-top: 8px; }
+
+/* 村志残页 */
+.chronicle-body { position: relative; }
+.chronicle-body h2 {
+  font-family: "SimHei", "黑体", sans-serif;
+  font-size: 15px;
+  color: #5a4a32;
+  margin: 20px 0 8px;
+}
+.chronicle-body p {
+  font-size: 14.5px;
+  line-height: 2;
+  margin-bottom: 10px;
+  color: #4a4232;
+}
+.chronicle-body .hand-line {
+  font-family: "Kaiti SC", "KaiTi", "楷体", serif;
+  color: #4f4a6a;
+}
+.old-frame .chronicle-body { padding: 4px 0 10px; }
+
+@media (max-width: 860px) {
+  .notes-grid { display: block; }
+  .notes-side { margin-top: 12px; }
+}

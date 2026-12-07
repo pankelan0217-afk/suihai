@@ -1,0 +1,175 @@
+/* ============================================================
+   随海 · 尾声
+   ============================================================ */
+
+body.ending-page {
+  background: #050607;
+  color: #cfd3d2;
+  font-family: "Courier New", "Consolas", "SimSun", "宋体", monospace;
+}
+body.ending-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 108%, rgba(40, 66, 74, .2), transparent 65%),
+    radial-gradient(ellipse 55% 35% at 50% -8%, rgba(30, 45, 52, .18), transparent 60%);
+}
+
+.ending-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 13vh 26px 90px;
+}
+.ending-kicker {
+  font-family: "Microsoft YaHei", sans-serif;
+  font-size: 10.5px;
+  letter-spacing: 5px;
+  color: #556468;
+  margin-bottom: 34px;
+}
+.ending-wrap h1 {
+  font-family: "SimSun", "宋体", serif;
+  font-size: 26px;
+  font-weight: normal;
+  letter-spacing: 8px;
+  color: #d9dbd7;
+  margin: 0 0 40px;
+}
+.ending-body p {
+  font-family: "SimSun", "宋体", serif;
+  font-size: 16px;
+  line-height: 2.45;
+  letter-spacing: 1.2px;
+  color: #b9bebc;
+  margin: 0 0 28px;
+  opacity: 0;
+  animation: ending-in 2.2s ease-out forwards;
+}
+.ending-body p:nth-child(1) { animation-delay: .3s; }
+.ending-body p:nth-child(2) { animation-delay: 1.1s; }
+.ending-body p:nth-child(3) { animation-delay: 2.0s; }
+.ending-body p:nth-child(4) { animation-delay: 3.0s; }
+.ending-body p:nth-child(5) { animation-delay: 4.0s; }
+.ending-body p:nth-child(6) { animation-delay: 5.2s; }
+.ending-body p:nth-child(7) { animation-delay: 6.2s; }
+.ending-body p:nth-child(8) { animation-delay: 7.2s; }
+@keyframes ending-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: .92; transform: none; }
+}
+.ending-last {
+  margin: 54px 0 0;
+  padding-top: 26px;
+  border-top: 1px dashed #2c383b;
+  font-family: "SimSun", "宋体", serif;
+  font-size: 17px;
+  line-height: 2.2;
+  letter-spacing: 3px;
+  text-align: center;
+  color: #d7d3c8;
+  opacity: 0;
+  animation: ending-in 3s ease-out 8.2s forwards;
+}
+.ending-actions {
+  margin-top: 48px;
+  display: flex;
+  gap: 22px;
+  justify-content: center;
+  flex-wrap: wrap;
+  font-family: "Microsoft YaHei", sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  opacity: 0;
+  animation: ending-in 2s ease-out 9.6s forwards;
+}
+.ending-actions a { color: #7c8a8b; }
+.ending-actions a:hover { color: #cfd9d9; }
+.ending-tiny {
+  margin-top: 40px;
+  text-align: center;
+  font-size: 10.5px;
+  color: #333d3f;
+  letter-spacing: 2px;
+}
+
+/* ---------- 结局右侧：恢复日志残片 / 乱码 ---------- */
+.ending-glitch {
+  position: fixed;
+  top: 15vh;
+  left: calc(50% + 372px);
+  width: 246px;
+  z-index: 2;
+  font-family: "Courier New", "Consolas", monospace;
+  font-size: 10.5px;
+  line-height: 2.05;
+  letter-spacing: .2px;
+  color: #3b4748;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  animation: eg-in 2.4s ease-out 1.1s forwards;
+}
+.ending-glitch::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 2px;
+  bottom: 2px;
+  width: 1px;
+  background: linear-gradient(transparent, #1f2a2b 12%, #1f2a2b 88%, transparent);
+}
+.eg-hd {
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #1b2426;
+  color: #4e5f60;
+  font-size: 9.5px;
+  letter-spacing: 2.2px;
+}
+.eg-line { display: flex; gap: 10px; white-space: nowrap; overflow: hidden; }
+.eg-t { flex: 0 0 auto; color: #556667; }
+.eg-v { min-width: 0; overflow: hidden; color: #48595b; }
+.eg-noise {
+  display: block;
+  margin-top: 14px;
+  color: #3a4849;
+  letter-spacing: 2.4px;
+}
+.eg-caret { margin-top: 5px; color: #4f6365; animation: eg-blink 1.4s steps(1) infinite; }
+@keyframes eg-in { to { opacity: .92; } }
+@keyframes eg-blink { 0%, 54% { opacity: 1; } 55%, 100% { opacity: 0; } }
+
+@media (max-width: 1259px) {
+  .ending-glitch {
+    position: static;
+    width: auto;
+    max-width: 700px;
+    margin: 46px auto 0;
+    padding: 16px 26px 0;
+    border-top: 1px dashed #1c2628;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 18px;
+    animation-delay: .6s;
+  }
+  .ending-glitch::before { display: none; }
+  .eg-hd, .eg-noise { grid-column: 1 / -1; }
+  .eg-caret { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .ending-glitch { grid-template-columns: 1fr; padding: 14px 18px 0; font-size: 10px; }
+  .eg-hd, .eg-noise, .eg-caret { grid-column: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ending-body p, .ending-last, .ending-actions { opacity: .92; animation: none; }
+}
+@media (max-width: 560px) {
+  .ending-wrap { padding: 9vh 18px 60px; }
+  .ending-wrap h1 { font-size: 21px; letter-spacing: 5px; }
+  .ending-body p { font-size: 15px; }
+}
